@@ -1,4 +1,4 @@
-/** FOCUS v1.9.0 — direct SpreadsheetApp bridge; archive retains legacy service account code. */
+/** FOCUS backend v1.9.3 — direct SpreadsheetApp bridge; archive retains legacy service account code. */
 var REPORTS_SPREADSHEET_ID='1C0M094mlXAAwKJ32tUkCq8DEpDLlF8z2tNFbWPDTMLU';
 var REPORTS_SHEET_NAME='Недельные отчёты';
 var REPORT_PERIOD_MS=72*60*60*1000, MAX_REPORT_WEEKS=16, MAX_INIT_DATA_AGE_SECONDS=3600;
@@ -34,7 +34,7 @@ function profileAction_(req,id){
  var keys=['first','last','sex','age','height','start','goal','neck','waist','hips'],index=rows.findIndex(function(row,i){return i>0&&String(row[0])===id}),p=null;
  if(req.action==='saveProfile'){
  var d=req.report||{},values=[id];
- keys.forEach(function(k,i){var v=String(d[k]==null?'':d[k]).trim();if(i<3){if(!v||v.length>100||(k==='sex'&&['female','male'].indexOf(v)<0))throw Error('BAD_REQUEST');values.push(safeSheetText_(v,100));}else{var n=Number(v.replace(',','.'));if((k==='goal'||i>=7)&&(!v||v==='—')){values.push('—');return;}if(!Number.isFinite(n)||n<=0||n>500||(k==='age'&&(!Number.isInteger(n)||n<18||n>120)))throw Error('BAD_REQUEST');values.push(n);}});
+ keys.forEach(function(k,i){var v=String(d[k]==null?'':d[k]).trim();if(i<3){if(!v||v.length>100||(k==='sex'&&['female','male'].indexOf(v)<0))throw Error('BAD_REQUEST');values.push(safeSheetText_(v,100));}else{var n=Number(v.replace(',','.'));if((k==='goal'||i>=7)&&(!v||v==='—')){values.push('—');return;}if(!Number.isFinite(n)||n<=0||n>500||(k==='age'&&(!Number.isInteger(n)||n<16||n>120)))throw Error('BAD_REQUEST');values.push(n);}});
  values.push(new Date().toISOString());if(index<0)sheet.appendRow(values);else sheet.getRange(index+1,1,1,values.length).setValues([values]);p={};keys.forEach(function(k,i){p[k]=values[i+1]});
  }else if(index>=0){p={};keys.forEach(function(k,i){p[k]=rows[index][i+1]});}
  return {ok:true,profile:p,trainer:admin};
