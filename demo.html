@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&amp;family=Manrope:wght@500;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet"/>
+<title>FOCUS · ДЕМО</title>
+<style>
+*{box-sizing:border-box}html{background:#080414}body{margin:0;color:#f6f0ff;background:radial-gradient(circle at 90% 5%,#182367 0,transparent 34%),radial-gradient(circle at 5% 70%,#51134d 0,transparent 38%),linear-gradient(#0a061d,#160827);font:15px/1.45 Manrope,sans-serif;min-height:100vh}
+main{max-width:560px;margin:auto;padding:28px 16px 60px}.tag{font:12px "Share Tech Mono";letter-spacing:.18em;color:#b07cff;margin-bottom:8px}h1{margin:0 0 24px;color:#fff}.focusinline{font:700 29px/1.08 Unbounded;color:#fff;letter-spacing:-.04em}.focusword{display:block;font:700 42px/1 Unbounded;letter-spacing:-.04em}.smalltitle{display:block;margin-top:7px;font:600 16px/1.2 Manrope;letter-spacing:.04em;color:#d9ccec}h2{font-size:11px;letter-spacing:.16em;color:#9d91c2;margin:34px 0 11px}
+.card{border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:19px;margin-bottom:12px;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.035));box-shadow:0 18px 45px rgba(0,0,0,.3)}
+.goalheads{display:flex;justify-content:space-between}.cap{font-size:11px;color:#9d91c2;font-weight:700}.kg{font:25px "Share Tech Mono";color:#fff}.right{text-align:right}
+.track{height:92px;position:relative;margin:17px 9px 0}.base,.fill{position:absolute;top:43px;left:0;height:5px;border-radius:9px}.base{right:0;background:rgba(255,255,255,.14)}.fill{width:36%;background:linear-gradient(90deg,#885bf2,#ec4899)}
+.old,.now,.goal{position:absolute;top:45px;transform:translate(-50%,-50%);border-radius:50%}.old{width:9px;height:9px;background:#a18ab8;opacity:.38}.now{left:36%;width:27px;height:27px;background:linear-gradient(135deg,#fff,#b07cff 58%,#ff5fa8);border:3px solid #fff;box-shadow:0 0 22px #9d65ff}.goal{left:100%;width:17px;height:17px;border:3px solid #ff5fa8}.lab{position:absolute;left:36%;top:3px;transform:translateX(-50%);font:16px "Share Tech Mono";white-space:nowrap}.meta{display:flex;justify-content:space-between;color:#9d91c2;font-size:12px}.meta b{color:#fff}.mot{margin-top:14px;border-radius:16px;padding:13px;background:rgba(176,124,255,.1);border:1px solid rgba(176,124,255,.2)}.mot b{display:block;color:#fff}.mot span{font-size:12px;color:#9d91c2}
+.weektop{display:flex;justify-content:space-between;align-items:end}.big{font:44px "Share Tech Mono"}.muted{font-size:12px;color:#9d91c2}.dots{display:flex;gap:7px;margin-top:17px}.dot{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.18)}.dot.on{border:0;background:linear-gradient(135deg,#b07cff,#ff5fa8)}.dot.cur{box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+.win{display:grid;grid-template-columns:1fr 1fr;gap:9px}.mini{padding:13px;border-radius:17px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09)}.mini .v{font:22px "Share Tech Mono";margin:4px 0}.up{color:#3dffa8;font:12px "Share Tech Mono"}.down{color:#ffc95e;font:12px "Share Tech Mono"}
+.reporttitle{display:flex;justify-content:space-between;align-items:center}.week{font:17px "Share Tech Mono"}.row{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:15px}.row:last-child{border:0}.row span{color:#9d91c2}.row b{font-family:"Share Tech Mono";font-weight:400}.button{margin-top:15px;text-align:center;padding:15px;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#ec4899);font-weight:700}
+
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;border-radius:15px;background:rgba(255,255,255,.055);margin-bottom:15px}
+.toggle button{border:0;border-radius:11px;padding:11px 8px;background:transparent;color:#8f82b2;font:700 12px Manrope;letter-spacing:.06em}
+.toggle button.active{background:linear-gradient(90deg,#8b5cf6,#ec4899);color:#fff;box-shadow:0 7px 20px rgba(139,92,246,.25)}
+#fatPanel{display:none}
+
+.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.topline .tag{margin-bottom:0}
+.signature{font:11px "Share Tech Mono";letter-spacing:.06em;color:#c9b9e7;opacity:.86}
+.brand{text-align:center;margin:4px 0 27px}
+.brand-line{display:flex;justify-content:center;align-items:baseline;gap:10px;white-space:nowrap}
+.smallword{font:600 17px Manrope;color:#d4c9e2}
+.focusword{font:700 clamp(55px,17vw,84px)/.9 Unbounded;color:#fff;letter-spacing:-.075em;text-shadow:0 0 32px rgba(176,124,255,.28)}
+.underword{font:600 16px Manrope;color:#d4c9e2;letter-spacing:.1em;margin-top:8px;padding-left:52px}
+.quoteCard{position:relative;overflow:hidden;padding:13px 16px 12px}
+.quoteCard:before{content:"“";position:absolute;right:14px;top:-19px;font:700 76px Georgia;color:rgba(176,124,255,.12)}
+.quoteLabel{font:10px "Share Tech Mono";letter-spacing:.15em;color:#ad8de2;margin-bottom:7px}
+.quoteText{position:relative;font:600 13px/1.5 Manrope,sans-serif;color:#fff;max-width:94%}
+.quoteDots{display:flex;gap:5px;margin-top:9px}
+.quoteDots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.18)}
+.quoteDots i.on{width:18px;border-radius:5px;background:linear-gradient(90deg,#8b5cf6,#ec4899)}
+
+
+.trendBox{margin-top:14px;padding:14px;border-radius:17px;background:rgba(61,255,168,.055);border:1px solid rgba(61,255,168,.16)}
+.trendHead{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.trendHead b{font-size:13px;color:#fff}.trendValue{font:14px "Share Tech Mono";color:#3dffa8}
+.trendBox p{margin:7px 0 0;color:#a99dc5;font-size:12px}
+.scale{display:flex;gap:7px;margin-top:11px}.scale i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:12px "Share Tech Mono";font-style:normal;border:1px solid rgba(255,255,255,.13);color:#8f82b2}
+.scale i.on{background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;border:0;box-shadow:0 0 16px rgba(176,124,255,.28)}
+.question+.question{margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+.question b{font-size:13px}.question .muted{margin-top:4px}
+.photoStage{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.photo{height:210px;border-radius:18px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:
+ radial-gradient(circle at 50% 22%,rgba(255,255,255,.17) 0 14px,transparent 15px),
+ radial-gradient(ellipse at 50% 62%,rgba(255,255,255,.11) 0 38px,transparent 39px),
+ linear-gradient(145deg,rgba(139,92,246,.17),rgba(236,72,153,.08))}
+.photo:after{content:"";position:absolute;left:50%;top:49px;transform:translateX(-50%);width:55px;height:124px;border-radius:45% 45% 35% 35%;background:rgba(255,255,255,.09);filter:blur(.2px)}
+.photoLabel{position:absolute;z-index:2;left:10px;bottom:10px;padding:5px 8px;border-radius:9px;background:rgba(5,3,16,.72);font:10px "Share Tech Mono";letter-spacing:.08em}
+.photoNav{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.photoTabs{display:flex;gap:6px}
+.pill{padding:7px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.11);font:10px "Share Tech Mono";color:#9d91c2}.pill.active{color:#fff;border-color:rgba(176,124,255,.5);background:rgba(176,124,255,.12)}
+.photoStats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.photoStats div{text-align:center;padding:9px 4px;border-radius:13px;background:rgba(255,255,255,.045)}.photoStats b{display:block;font:14px "Share Tech Mono"}.photoStats span{font-size:9px;color:#8f82b2}
+.secondaryButton{margin-top:10px;text-align:center;padding:13px;border-radius:99px;border:1px solid rgba(176,124,255,.3);color:#e7ddfa;font-weight:700;font-size:12px}
+
+.oneLineBrand{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  justify-content:center!important;
+  align-items:baseline!important;
+  gap:5px!important;
+  width:100%!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+}
+.oneLineBrand span{
+  display:inline-block!important;
+  flex:0 0 auto!important;
+  font-size:12px!important;
+  line-height:1!important;
+  letter-spacing:0!important;
+  white-space:nowrap!important;
+}
+.oneLineBrand strong{
+  display:inline-block!important;
+  flex:0 0 auto!important;
+  font-size:38px!important;
+  line-height:.88!important;
+  letter-spacing:-.055em!important;
+  white-space:nowrap!important;
+}
+.topReportCTA{
+  margin:12px 0 18px;
+  padding:15px 17px;
+  border-radius:19px;
+  background:linear-gradient(135deg,rgba(139,92,246,.20),rgba(236,72,153,.15));
+  border:1px solid rgba(213,166,255,.28);
+  box-shadow:0 0 26px rgba(139,92,246,.10);
+}
+.topReportCTA .mini{
+  font:10px "Share Tech Mono";
+  letter-spacing:.12em;
+  color:#bba6e7;
+}
+.topReportCTA .cta{
+  margin-top:9px;
+  padding:14px 15px;
+  border-radius:99px;
+  text-align:center;
+  background:linear-gradient(90deg,#8b5cf6,#ec4899);
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+}
+
+
+/* premium liquid glass */
+body{background:radial-gradient(circle at 18% 5%,rgba(147,94,255,.22),transparent 30%),radial-gradient(circle at 88% 24%,rgba(255,83,181,.14),transparent 28%),radial-gradient(circle at 48% 70%,rgba(76,105,255,.11),transparent 34%),#070510!important;position:relative;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;width:310px;height:310px;border-radius:45% 55% 62% 38%/50% 42% 58% 50%;filter:blur(55px);opacity:.24;pointer-events:none;animation:liquidFloat 12s ease-in-out infinite alternate}
+body:before{left:-135px;top:16%;background:linear-gradient(145deg,#7c3aed,#ec4899)}
+body:after{right:-165px;top:58%;background:linear-gradient(145deg,#3b82f6,#a855f7);animation-duration:16s;animation-direction:alternate-reverse}
+@keyframes liquidFloat{0%{transform:translate3d(0,-18px,0) rotate(-8deg) scale(.96)}50%{transform:translate3d(24px,18px,0) rotate(8deg) scale(1.06)}100%{transform:translate3d(-8px,44px,0) rotate(-2deg) scale(1)}}
+.card,.topReportCTA,.mot,.trendBox{background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.025))!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 45px rgba(0,0,0,.23)!important;-webkit-backdrop-filter:blur(24px) saturate(145%);backdrop-filter:blur(24px) saturate(145%);position:relative;overflow:hidden}
+.card:before,.topReportCTA:before{content:"";position:absolute;width:170px;height:90px;left:-30px;top:-55px;border-radius:50%;background:rgba(255,255,255,.10);filter:blur(24px);pointer-events:none}
+.card,.topReportCTA{border-radius:25px!important}
+.topReportCTA .cta,.button{background:linear-gradient(110deg,rgba(138,92,246,.94),rgba(213,91,231,.92) 52%,rgba(236,72,153,.92))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 24px rgba(168,85,247,.22)!important;border:1px solid rgba(255,255,255,.14)}
+.secondaryButton,.pill{background:rgba(255,255,255,.045)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.oneLineBrand{margin-top:17px!important;filter:drop-shadow(0 7px 24px rgba(166,115,255,.15))}
+.oneLineBrand strong{background:linear-gradient(180deg,#fff 18%,#ded4ff 64%,#ae8eff);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important}
+.oneLineBrand span{color:rgba(240,235,255,.74)!important}
+h2{letter-spacing:.13em!important;color:rgba(214,203,238,.70)!important}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}}
+
+</style><style>
+.topline{display:flex!important;justify-content:space-between!important;align-items:center!important;margin:0 0 12px!important}
+.brandFixed{display:flex!important;flex-flow:row nowrap!important;justify-content:center!important;align-items:baseline!important;gap:5px!important;width:100%!important;white-space:nowrap!important;margin:14px 0!important}
+.brandFixed .sm{font:500 clamp(10px,3vw,13px) Manrope,sans-serif!important;white-space:nowrap!important;letter-spacing:0!important}
+.brandFixed .big{font:700 clamp(36px,12vw,60px) Unbounded,sans-serif!important;letter-spacing:-.06em!important;white-space:nowrap!important}
+.topReportCTA{margin-top:13px!important}
+#openReport{display:block;width:100%;cursor:pointer}
+.reportScreen{position:fixed;inset:0;z-index:9999;overflow-y:auto;background:radial-gradient(circle at 20% 0%,#281745,#090714 65%);padding:20px max(18px,calc((100vw - 520px)/2));color:#f7f3ff}
+.reportScreen[hidden],#reportResult[hidden],#cycleDateWrap[hidden]{display:none!important}
+.formTop{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.1em;color:#b9a9d7}
+.formTop button{background:transparent;color:white;border:0;font-size:14px;padding:12px 0}
+.reportScreen h1{font:700 24px Unbounded,sans-serif;margin:25px 0 8px}
+.reportScreen .hint{font-size:12px;color:#b7a9cb;line-height:1.6}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.reportScreen label{display:block;color:#ded5ed;font-size:12px;line-height:1.5}
+.reportScreen input:not([type=radio]):not([type=checkbox]),.reportScreen select,.reportScreen textarea{display:block;width:100%;box-sizing:border-box;margin-top:7px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:white;padding:13px;font:15px Manrope,sans-serif;outline:none}
+.reportScreen option{color:#111}
+.reportScreen fieldset{border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px 13px;margin:15px 0;background:rgba(255,255,255,.045)}
+.reportScreen legend{font-size:13px;font-weight:700;padding:0 6px}
+.scaleChoices{display:flex;gap:7px;justify-content:space-between;margin-top:12px}
+.scaleChoices label{flex:1;text-align:center}
+.scaleChoices input{position:absolute;opacity:0}
+.scaleChoices span{display:block;border:1px solid rgba(255,255,255,.17);padding:12px 0;border-radius:12px;font-weight:700}
+.scaleChoices input:checked+span{background:#a56bf6;border-color:#e5c5ff;color:#fff}
+.ends{display:flex;justify-content:space-between;gap:14px;margin-top:10px;color:#afa1c8;font-size:10px}
+.ends span{max-width:47%}.ends span:last-child{text-align:right}
+.checkline{display:flex!important;gap:10px;align-items:center;margin:10px 0}
+.wideLabel{margin:20px 0}.saveReport,.subButton{width:100%;border:0;border-radius:18px;padding:16px;margin:8px 0 15px;background:linear-gradient(100deg,#8053ef,#e34ea5);color:white;font-weight:800}
+.subButton{background:rgba(255,255,255,.12)}
+#reportText{white-space:pre-wrap;font:12px/1.7 monospace;background:rgba(255,255,255,.07);padding:16px;border-radius:18px}
+.measureGuide{margin:18px 0 20px;border:1px solid rgba(238,132,220,.48);border-radius:18px;background:rgba(182,78,204,.09);overflow:hidden}.measureGuide summary{cursor:pointer;list-style:none;padding:16px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}.measureGuide summary::-webkit-details-marker{display:none}.measureGuide[open] .guideArrow{transform:rotate(180deg)}.measureGuideBody{padding:0 12px 12px}.measureGuideBody img{display:block;width:100%;height:auto;border-radius:12px}.measureGuideBody .subButton{margin:12px 0 0}.measureZoom{position:fixed;inset:0;z-index:20000;background:rgba(4,2,13,.96);overflow:auto;padding:55px 8px 20px}.measureZoom[hidden]{display:none!important}.measureZoom img{display:block;width:100%;max-width:900px;margin:auto}.measureZoom button{position:fixed;top:10px;right:12px;border:1px solid #b07cff;border-radius:20px;background:#28123d;color:white;padding:12px 20px;font-weight:700;z-index:1}
+.trendBoard{padding:7px 18px!important}
+.trendRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,.95fr);gap:12px;align-items:center;padding:17px 0}
+.trendRow+.trendRow{border-top:1px solid rgba(255,255,255,.09)}
+.trendLabel{font-size:10px;letter-spacing:.12em;color:#b8a7d5;font-weight:800}
+.trendValue{font:26px/1.15 "Share Tech Mono",monospace;color:#fff;margin-top:5px;white-space:nowrap}
+.trendDelta{font:11px "Share Tech Mono",monospace;color:#b89cff;margin-top:5px;min-height:16px}
+.trendGraph{display:block;width:100%;height:48px;overflow:visible}
+.trendNote{font-size:9px;color:#9385ac;text-align:right;min-height:13px;margin-top:1px}
+.trendStamp{display:grid;gap:4px;padding:13px 14px;margin:5px 0 10px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09)}
+.trendStamp b{font-size:12px;color:#fff}.trendStamp span{font-size:11px;color:#a99abb}
+@media(max-width:370px){.trendRow{grid-template-columns:minmax(0,1fr) minmax(95px,.9fr);gap:8px}.trendValue{font-size:23px}.trendBoard{padding:5px 14px!important}}
+</style>
+<style>
+/* FOCUS 1.9.1 — mobile profile and Telegram safe areas */
+main {
+  padding-top: max(32px, calc(env(safe-area-inset-top, 0px) + 18px), calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px) + 18px));
+  padding-bottom: max(60px, calc(env(safe-area-inset-bottom, 0px) + 30px), calc(var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px) + 30px));
+}
+.brandFixed { margin-top: 0 !important; padding: 4px 0 2px; }
+.brandFixed .big { line-height: 1.18 !important; }
+.profileCard { padding: 19px !important; }
+.profileCard .profileKicker {
+  margin: 0 0 9px !important; font: 12px/1.4 "Share Tech Mono", monospace;
+  letter-spacing: .13em; color: #c5abea !important;
+}
+.profileCard .profileStatus {
+  margin: 0 0 13px; color: #f7f2ff; font: 650 21px/1.3 Manrope, sans-serif;
+  overflow-wrap: anywhere;
+}
+.profileCard .profileStatus[data-state="error"] { color: #ffc1d9; font-size: 14px; }
+.profileCard [hidden] { display: none !important; }
+.profileForm { display: grid; gap: 17px; }
+.profileGroup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-width: 0; }
+.profileGroupTitle {
+  grid-column: 1 / -1; margin: 0 0 1px; padding: 0;
+  color: #c4b3de; font: 700 11px/1.4 Manrope, sans-serif; letter-spacing: .055em;
+}
+.profileGroupHint { grid-column: 1 / -1; margin: -5px 0 0; color: #c0aedb; font: 400 12px/1.4 Manrope, sans-serif; }
+.profileGroup + .profileGroup { border-top: 1px solid rgba(255,255,255,.10); padding-top: 15px; }
+.profileGroup--measures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.profileField { display: flex; flex-direction: column; min-width: 0; gap: 6px; }
+.profileField--wide { grid-column: 1 / -1; }
+.profileFieldName { color: #e8ddf7; font: 600 12px/1.45 Manrope, sans-serif; }
+.profileFieldNote { display: block; color: #c0aedb; font: 400 11px/1.2 Manrope, sans-serif; }
+.profileField--goal .profileFieldName { min-height: 31px; }
+.profileField--start .profileFieldName { min-height: 31px; }
+.profileCard input, .profileCard select {
+  display: block; color-scheme: dark; width: 100%; min-width: 0; max-width: 100%;
+  min-height: 48px; margin: 0; padding: 11px 12px; border-radius: 13px;
+  color: #fff; border: 1px solid rgba(219,192,255,.27);
+  background: rgba(13, 9, 30, .52); font: 500 16px/1.4 Manrope, sans-serif;
+  outline: none; -webkit-appearance: none; appearance: none; box-shadow: none;
+}
+.profileCard select {
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23c5abea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+}
+.profileCard select option { color: #fff; background: #211631; }
+.profileCard input::placeholder { color: #a294bc; opacity: 1; }
+.profileCard input:focus, .profileCard select:focus {
+  border-color: #c39aff; box-shadow: 0 0 0 3px rgba(176,124,255,.16);
+}
+.profileCard input[type="number"] { -moz-appearance: textfield; }
+.profileCard input[type="number"]::-webkit-inner-spin-button, .profileCard input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.profileCard .profileSave {
+  min-height: 52px; margin: 2px 0 0; border-radius: 16px; width: 100%;
+  background: linear-gradient(105deg,#8053ef,#b849d1 60%,#df4098);
+  border: 1px solid rgba(255,255,255,.20); color: white;
+  font: 800 13px/1.3 Manrope,sans-serif;
+  box-shadow: 0 7px 22px rgba(168,85,247,.22); cursor: pointer;
+}
+.profileCard .profileSave:disabled { opacity: .6; cursor: wait; }
+.profileCard .subButton:not(.profileSave) { margin: 7px 0 0; min-height: 44px; cursor: pointer; }
+.profileCard #testPanel h2 { margin: 23px 0 9px; }
+@media (max-width: 350px) {
+  .profileCard { padding: 15px !important; }
+  .profileGroup { gap: 9px; }
+  .profileCard input, .profileCard select { padding-left: 9px; padding-right: 9px; }
+  .profileCard select { padding-right: 28px; }
+  .profileFieldName { font-size: 11px; }
+}
+</style>
+<style>
+.focusExtra{margin-top:14px}.focusExtra h3{font:700 15px Manrope,sans-serif;margin:0 0 9px;color:white}.focusExtra p{font:13px/1.5 Manrope,sans-serif;color:#cfc0e7;overflow-wrap:anywhere}.focusExtra label{display:flex;flex-direction:column;gap:7px;font-size:13px;margin:12px 0}.focusExtra input:not([type=checkbox]),.focusExtra textarea,.focusExtra select{width:100%;max-width:100%;box-sizing:border-box;background:#211b35;color:white;padding:12px;border:1px solid #66557f;border-radius:12px;font:14px Manrope,sans-serif}.focusExtra textarea{min-height:86px;resize:vertical}.focusExtra select option{background:#211b35}.focusExtra .consent{display:flex;flex-direction:row;align-items:flex-start;gap:10px}.focusExtra .consent input{width:18px;height:18px;flex:none;margin:0}.focusExtra .subButton{width:100%;margin:9px 0}.focusExtra [hidden]{display:none!important}.focusExtra .sectionHead{padding-top:14px;border-top:1px solid #5b496f;color:#c6a9ff;font:700 12px Manrope,sans-serif}.focusExtra .tableScroll{overflow-x:auto}.focusExtra table{border-collapse:collapse;width:100%;font:12px Manrope,sans-serif;min-width:300px}.focusExtra td,.focusExtra th{padding:8px;text-align:left;border-bottom:1px solid #57486f;white-space:nowrap}.focusExtra .questionAnswer{white-space:pre-wrap;overflow-wrap:anywhere;margin:3px 0 16px;color:white}.focusExtra .qLabel{color:#c6b5de;font-size:11px}
+</style><style>.demoRole{text-align:center;text-decoration:none;color:white;background:#493366;border:1px solid #7c62a8;padding:9px 3px;border-radius:10px;font-size:11px;font-weight:700}.demoRole[aria-current]{background:#9961e1;color:#fff}.brandFixed{position:relative!important;top:auto!important}</style></head>
+<body><main><section class="card" style="margin:8px 0 22px;padding:15px"><strong>ТЕСТ · Только вымышленные данные</strong><p style="color:#ddd;font-size:12px;margin:6px 0 12px">Это отдельная демонстрация. Ничего не записывается в Google и Telegram. Не вводите реальные данные. При смене роли или обновлении страницы изменения сбрасываются.</p><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px"><a class="demoRole" href="?role=a">Участник А</a><a class="demoRole" href="?role=b">Участник Б</a><a class="demoRole" href="?role=trainer">Тренер</a></div></section>
+<div class="brand brandFixed"><span class="sm">держи</span><span class="big">FOCUS</span><span class="sm">на себе</span></div><section class="card quoteCard">
+<div class="quoteLabel">FOCUS // СЕГОДНЯ</div>
+<div class="quoteText" id="topQuote">Не нужен идеальный день. Нужна ещё одна неделя, которую ты не бросила.</div>
+<div class="quoteDots"><i class="on"></i><i></i><i></i><i></i></div>
+</section><div class="topline"><div class="tag">BIO-SCAN</div><div class="signature">by Valeria Trushina</div></div><section class="topReportCTA">
+<div class="mini">СЛЕДУЮЩИЙ ОТЧЁТ</div>
+<button class="cta" id="openReport" type="button">СДАТЬ НЕДЕЛЬНЫЙ ОТЧЁТ</button>
+</section>
+<h2>ТЕНДЕНЦИЯ ПО ОТЧЁТАМ</h2>
+<section class="card trendBoard">
+<div class="trendRow" data-metric="avg">
+<div><div class="trendLabel">СРЕДНИЙ ВЕС</div><div class="trendValue" id="trendAvgValue">—</div><div class="trendDelta" id="trendAvgDelta">—</div></div>
+<div class="trendGraphBox"><svg class="trendGraph" id="trendAvgGraph" viewBox="0 0 150 48" aria-label="Тенденция среднего веса"></svg><div class="trendNote" id="trendAvgNote"></div></div>
+</div>
+<div class="trendRow" data-metric="waist">
+<div><div class="trendLabel">ТАЛИЯ</div><div class="trendValue" id="trendWaistValue">—</div><div class="trendDelta" id="trendWaistDelta">—</div></div>
+<div class="trendGraphBox"><svg class="trendGraph" id="trendWaistGraph" viewBox="0 0 150 48" aria-label="Тенденция окружности талии"></svg><div class="trendNote" id="trendWaistNote"></div></div>
+</div>
+<div class="trendRow" data-metric="steps">
+<div><div class="trendLabel">ШАГИ</div><div class="trendValue" id="trendStepsValue">—</div><div class="trendDelta" id="trendStepsDelta">—</div></div>
+<div class="trendGraphBox"><svg class="trendGraph" id="trendStepsGraph" viewBox="0 0 150 48" aria-label="Тенденция среднего количества шагов"></svg><div class="trendNote" id="trendStepsNote"></div></div>
+</div>
+<div class="trendStamp"><b id="dashboardReportTitle">Пока нет сохранённых отчётов</b><span id="dashboardReportDate">После сохранения здесь появится последняя точка.</span></div>
+</section>
+<h2>ДО / СЕЙЧАС</h2>
+<section class="card" id="photoCard">
+<div class="reporttitle"><b>Визуальный прогресс</b><span class="muted">START → последнее фото</span></div>
+<div class="photoStage"><div class="photo" id="photoStart"><span class="photoLabel">START</span></div><div class="photo" id="photoLatest"><span class="photoLabel">СЕЙЧАС</span></div></div>
+<div class="photoNav"><div class="photoTabs"><button type="button" class="pill active" data-view="front">ФРОНТ</button><button type="button" class="pill" data-view="side">БОК</button><button type="button" class="pill" data-view="back">СПИНА</button></div><span class="muted" id="photoCount">Нет фото</span></div>
+<div class="photoStats"><div><b id="photoWeight">—</b><span>ВЕС</span></div><div><b id="photoWaist">—</b><span>ТАЛИЯ</span></div><div><b id="photoFat">—</b><span>% ЖИРА</span></div></div>
+<button class="button" id="openPhotos" type="button">ОТКРЫТЬ ДО / СЕЙЧАС</button>
+<button class="secondaryButton" id="selectPhotoDates" type="button">ВЫБРАТЬ ДВЕ ДАТЫ</button>
+<div class="muted" style="margin-top:11px">Первое загруженное фото остаётся START. В этой тестовой версии фото хранятся только на устройстве.</div>
+</section>
+<h2>ПРОГРАММА</h2>
+<section class="card"><div class="weektop"><div><div class="big" id="programCount">0/16</div><div class="muted">недель с отчётами</div></div><div class="right"><div class="muted">следующий отчёт</div><div class="week" id="programCurrentWeek">1 неделя</div></div></div>
+<div class="dots" id="programDots"></div></section>
+
+<h2>МОТИВАЦИЯ</h2>
+<section class="card">
+<div class="mot" style="margin-top:0">
+<b id="motTitle">Твои отчёты</b>
+<span id="motText">Главная страница обновится по последнему сохранённому отчёту.</span>
+</div>
+
+</section>
+<script>
+window.__focusDemoRole=new URLSearchParams(location.search).get('role')||'a';
+window.__focusDemoRole=['a','b','trainer'].includes(window.__focusDemoRole)?window.__focusDemoRole:'a';
+window.Telegram={WebApp:{initData:'DEMO_ONLY',ready:function(){}}};
+window.__focusDemoProfiles={a:{first:'Анна',last:'Демо',sex:'female',age:31,height:170,start:75,goal:72,neck:33,waist:82,hips:101},b:{first:'Борис',last:'Демо',sex:'male',age:36,height:180,start:85,goal:82,neck:38,waist:91,hips:105},trainer:{first:'Тренер',last:'Демо',sex:'female',age:33,height:178,start:70,goal:'—',neck:'—',waist:'—',hips:'—'}};
+window.__focusDemoSurveys={a:{updated:'2026-12-25',answers:{location:'Демо-город А',goals:'Хочу выстроить режим',history:'Пример ответа, все данные вымышлены',sleep:'7–8 часов',dailyActivity:'средний (прогулки 2 раза в неделю)',training:'в среднем 2 тренировки в неделю',health:'Нет данных (пример)',medication:'Нет данных (пример)'}},b:{updated:'2026-12-25',answers:{location:'Демо-город Б',goals:'Хочу улучшить самочувствие',history:'Другой вымышленный участник',sleep:'8 часов',training:'стабильно от 3 тренировок и более в неделю',health:'Ответ Б (вымышленный)',medication:'Нет данных (пример)'}}};
+window.__focusDemoReports={};['a','b','trainer'].forEach(function(id){window.__focusDemoReports[id]=id==='trainer'?[]:Array.from({length:5},function(_,i){var w=(id==='a'?75.1:85.2)-i*.3,wa=(id==='a'?82:91)-i*.4;return {reportId:'demo_'+id+'_'+i,week:i+1,date:new Date(Date.UTC(2026,11,1+i*4)).toISOString(),data:{kcal:'—',avg:w.toFixed(1),min:'—',waist:wa.toFixed(1),steps:6200+i*400,neck:'—',hips:'—',hunger:'—',feel:'Хорошее',fatsecret:'—',ease:'—',work:2,cycle:'—',cycleDate:'—',comment:'Вымышленный отчёт '+(i+1)}};});});
+</script>
+<script>
+(function(){
+ var phrases=[
+  ["Твои достижения","Здесь будут отображаться твои реальные результаты."],
+  ["🔥 Ещё одна неделя в сторону цели","Не идеальность, а повторяемость действий двигает линию прогресса."],
+  ["📐 Изменения видны не только на весах","Следи за талией, активностью и общей траекторией — они дополняют картину."],
+  ["🚀 Ты продолжаешь собирать прогресс","Каждая заполненная неделя делает твою динамику понятнее и полезнее."]
+ ];
+ var i=(new Date()).getDate()%phrases.length;
+ var t=document.getElementById("motTitle"), x=document.getElementById("motText");
+ if(t&&x){t.textContent=phrases[i][0];x.textContent=phrases[i][1];}
+})();
+</script>
+</main>
+<script>
+(function(){
+ var quotes=[
+  "Смотри на траекторию, а не на один показатель.",
+  "Не нужно делать всё идеально, чтобы двигаться вперёд.",
+  "Маленькие шаги складываются в большие перемены.",
+  "Сравнивай себя с собой, а не с другими.",
+  "Привычки строятся не за один день.",
+  "Забота о себе начинается с внимания к себе.",
+  "Слушай своё тело. Оно заслуживает уважения.",
+  "Отдых — тоже часть прогресса.",
+  "Даже в сложный день ты можешь выбрать заботу о себе.",
+  "Твои достижения — не только цифры."
+];
+ var today=new Date(),dayIndex=Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000),selected=dayIndex%quotes.length;
+ var el=document.getElementById("topQuote");
+ if(el){el.textContent=quotes[selected];var row=el.parentElement.querySelector('.quoteDots');if(row){row.replaceChildren();quotes.forEach(function(_,i){var dot=document.createElement('i');if(i===selected)dot.className='on';row.appendChild(dot)});}}
+})();
+</script>
+
+<div class="reportScreen" hidden id="reportScreen">
+<div class="formTop"><button id="closeReport" type="button">← Назад</button><span>FOCUS / НЕДЕЛЬНЫЙ ОТЧЁТ</span></div>
+<h1>Сдать недельный отчёт</h1>
+<p class="hint" id="wizardProgress">Шаг 1 из 11</p>
+<div class="wizardTrack"><div id="wizardFill"></div></div>
+<form id="weeklyForm" novalidate>
+<section class="wizardStep"><label>Средние ккал за неделю<input name="kcal" inputmode="decimal" placeholder="Например, 1650" required></label></section>
+<section class="wizardStep"><label>Средний вес за неделю, кг<input name="avg" inputmode="decimal" placeholder="Например, 63,2" required></label></section>
+<section class="wizardStep"><label>Минимальный вес за неделю, кг<input name="min" inputmode="decimal" placeholder="Например, 62,9" required></label></section>
+<section class="wizardStep"><h3>Замеры</h3><details class="measureGuide"><summary>📏 Как правильно сделать замеры? <span class="guideArrow">⌄</span></summary><div class="measureGuideBody"><img src="assets/B5C2CFAF-0CEC-4151-BF6B-B76007A7378F.png?v=151-20261111" alt="Инструкция BIO-SCAN: где измерять окружность шеи, талии и бёдер и правила замеров" loading="lazy"><button type="button" class="subButton" id="zoomMeasurements">УВЕЛИЧИТЬ ИНСТРУКЦИЮ</button></div></details><p class="hint">Если замер не делала, поставь —</p><label>ОШ — шея, см<input name="neck" placeholder="31" required></label><label>ОТ — талия, см<input name="waist" placeholder="70" required></label><label>ОБ — бёдра, см<input name="hips" placeholder="100" required></label></section>
+<section class="wizardStep"><label>Среднее количество шагов в день<input name="steps" inputmode="numeric" placeholder="Например, 8800" required></label></section>
+<section class="wizardStep"><label>Уровень голода<select name="hunger" required><option value="">Выбери</option><option>Не было</option><option>Низкий</option><option>Средний</option><option>Сильный</option><option>—</option></select></label></section>
+<section class="wizardStep"><label>Самочувствие<select name="feel" required><option value="">Выбери</option><option>Хорошее</option><option>Среднее</option><option>Плохое</option><option>—</option></select></label></section>
+<section class="wizardStep"><fieldset><legend>Насколько точно ты вела FatSecret на этой неделе?</legend><div class="scaleChoices" data-name="fatsecret"></div><div class="ends"><span>1 — почти не записывала</span><span>5 — записывала практически всё</span></div></fieldset><label class="dashChoice"><input type="checkbox" data-dash="fatsecret"> Нет данных (—)</label></section>
+<section class="wizardStep"><fieldset><legend>Насколько легко тебе было соблюдать план?</legend><div class="scaleChoices" data-name="ease"></div><div class="ends"><span>1 — очень тяжело</span><span>5 — очень легко</span></div></fieldset><label class="dashChoice"><input type="checkbox" data-dash="ease"> Нет данных (—)</label></section>
+<section class="wizardStep"><label>Количество тренировок<input name="work" inputmode="numeric" placeholder="Например, 3" required></label></section>
+<section class="wizardStep"><label>Начались ли месячные с прошлого отчёта?<select name="cycle" id="cycleChoice" required><option value="">Выбери</option><option value="нет">Нет</option><option value="да">Да</option><option value="—">—</option></select></label><label id="cycleDateWrap" hidden>Первый день месячных<input name="cycleDate" type="date"></label></section>
+<section class="wizardStep"><label>Комментарий к неделе<textarea name="comment" rows="4" placeholder="Комментарий или —" required></textarea></label><button class="missingBtn commentDash" id="commentDash" type="button">Поставить прочерк —</button></section>
+<div class="wizardControls"><button class="subButton" type="button" id="prevStep">НАЗАД</button><button class="saveReport" type="button" id="nextStep">ДАЛЕЕ</button><button class="saveReport" type="submit" id="submitReport" hidden>СОХРАНИТЬ ОТЧЁТ</button></div>
+</form>
+<div id="reportResult" hidden><h2 id="cloudTitle">Отчёт подготовлен к сохранению</h2><p class="hint" id="cloudStatus"></p><button class="subButton" id="cloudRetry" type="button" hidden>ПОВТОРИТЬ СОХРАНЕНИЕ</button><pre id="reportText"></pre><button class="saveReport" id="sendReport" type="button">ОТПРАВИТЬ ОТЧЁТ ЛЕРЕ</button><button class="subButton" id="copyReport" type="button">СКОПИРОВАТЬ ОТЧЁТ</button><button class="subButton" id="newReport" type="button">Вернуться к форме</button><button class="subButton" id="reportHome" type="button">На главную</button></div>
+</div>
+<div id="measureZoom" class="measureZoom" hidden role="dialog" aria-label="Увеличенная инструкция по замерам"><button type="button" id="closeMeasureZoom">✕ ЗАКРЫТЬ</button><img src="assets/B5C2CFAF-0CEC-4151-BF6B-B76007A7378F.png?v=151-20261111" alt="Подробная инструкция по измерению шеи, талии и бёдер"></div><div class="reportScreen" hidden id="historyScreen"><div class="formTop"><button id="closeHistory" type="button">← Назад</button><span>FOCUS / ИСТОРИЯ</span></div><h1>История отчётов</h1><p class="hint">История отчётов этого Telegram-аккаунта. Отправка в личный чат подтверждается отдельно.</p><div id="historyList"></div><div id="historyDetail" hidden><button class="subButton" type="button" id="historyBack">← К СПИСКУ</button><h2 id="historyTitle"></h2><pre id="historyText" class="historyPre"></pre><button class="saveReport" type="button" id="historySend">ОТПРАВИТЬ ОТЧЁТ ЛЕРЕ</button><button class="subButton" type="button" id="historyCopy">СКОПИРОВАТЬ ОТЧЁТ</button><label class="dashChoice"><input type="checkbox" id="historySent"> Я отправила этот отчёт Лере</label><p class="hint">Отметка ставится вручную: приложение не может проверить отправку в личный чат.</p></div></div>
+<div class="reportScreen" hidden id="photoScreen"><div class="formTop"><button id="closePhotos" type="button">← Назад</button><span>FOCUS / ДО И СЕЙЧАС</span></div><h1>Фотопрогресс</h1><p class="hint">Добавь фото с одинакового ракурса. Первое фото этого ракурса станет START.</p><label>Ракурс<select id="uploadView"><option value="front">Фронт</option><option value="side">Бок</option><option value="back">Спина</option></select></label><label class="wideLabel">Добавить фото<input id="photoUpload" type="file" accept="image/*"></label><p class="hint">Фото доступны только в этом браузере. Не загружай чувствительные фото до подключения защищённого хранилища.</p><label class="wideLabel">Сравнить с фото<select id="comparePhoto"></select></label><div class="photoStage"><div class="photo" id="photoStartLarge"><span class="photoLabel">START</span></div><div class="photo" id="photoCompareLarge"><span class="photoLabel">СЕЙЧАС</span></div></div><button class="subButton" type="button" id="clearPhotos">Удалить локальные фото</button></div>
+<style>
+.topline{margin:4px 0 8px!important}.brandFixed{margin-bottom:20px!important}.topReportCTA{margin-top:0!important}
+.wizardStep{display:none;margin:28px 0;min-height:190px}.wizardStep.active{display:block}.wizardStep label{font-size:16px;font-weight:650;margin:16px 0}.wizardStep h3{font-size:18px}.wizardStep input,.wizardStep select,.wizardStep textarea{margin-bottom:16px}.wizardControls{display:flex;gap:10px}.wizardControls button{flex:1}.wizardControls button[hidden],#reportResult[hidden],#photoScreen[hidden]{display:none!important}
+.wizardTrack{height:5px;background:#35274a;border-radius:8px;overflow:hidden;margin:12px 0}.wizardTrack div{height:100%;width:8%;background:linear-gradient(90deg,#9254ff,#ed4ba5);transition:width .25s}
+.dashChoice{font-size:12px!important;font-weight:400!important}.dashChoice input{width:auto!important;display:inline!important}
+.photoTabs button{cursor:pointer;color:#ddd}.photoTabs button.active{border-color:#b98cff!important;color:white}.button,.secondaryButton{display:block;width:100%;border:1px solid rgba(255,255,255,.2);cursor:pointer;font:700 13px Manrope,sans-serif;color:white}
+.photo{background-size:cover;background-position:center}.photoStage{margin-top:18px}.reportScreen .photo{min-height:230px}.reportScreen .photoStage{display:grid;grid-template-columns:1fr 1fr;gap:10px}.reportScreen .photo{border-radius:18px;background-color:#241736}
+#photoScreen label{display:block;margin:20px 0;color:#ddd}#photoScreen input,#photoScreen select{display:block;width:100%;padding:12px;margin-top:8px;border-radius:12px;background:#302341;color:white;border:1px solid #65527b}
+.missingBtn{display:block;margin:-7px 0 18px;padding:10px 13px;border:1px solid #75638d;border-radius:12px;background:rgba(255,255,255,.06);color:#e5d8ff;font:12px Manrope,sans-serif}.commentDash{margin:0 0 18px;cursor:pointer}.historyPre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 monospace;background:rgba(255,255,255,.07);padding:16px;border-radius:16px}.historyItem{width:100%;text-align:left;padding:16px;margin:8px 0;border-radius:16px;background:rgba(255,255,255,.07);color:white;border:1px solid rgba(255,255,255,.15);font:600 14px Manrope,sans-serif}.historyItem small{display:block;color:#baadd2;margin-top:5px}.reportScreen .subButton,.reportScreen .saveReport{cursor:pointer}
+</style>
+<script>
+(function(){
+'use strict';
+var screen=document.getElementById('reportScreen'), form=document.getElementById('weeklyForm'),result=document.getElementById('reportResult');
+var steps=Array.from(document.querySelectorAll('.wizardStep'));var idx=0;
+function showStep(n){idx=Math.max(0,Math.min(n,steps.length-1));steps.forEach(function(el,i){el.classList.toggle('active',i===idx)});document.getElementById('wizardProgress').textContent='Шаг '+(idx+1)+' из '+steps.length;document.getElementById('wizardFill').style.width=((idx+1)/steps.length*100)+'%';document.getElementById('prevStep').hidden=idx===0;document.getElementById('nextStep').hidden=idx===steps.length-1;document.getElementById('submitReport').hidden=idx!==steps.length-1;screen.scrollTop=0;}
+function open(el){el.hidden=false;document.body.style.overflow='hidden';el.scrollTop=0;}
+function close(el){el.hidden=true;document.body.style.overflow='';}
+document.getElementById('openReport').onclick=function(){if(!testMode&&(!authenticated||!profileReady||!profile||Number(profile.age)<18)){alert('Отчёты доступны после подтверждения взрослого профиля.');return;}if(count()>=16&&!hasOpenPeriod()){alert('Все 16 отчётов сохранены. Открой историю отчётов.');return;}form.reset();form.hidden=false;result.hidden=true;open(screen);showStep(0)};
+var historyButton=document.createElement('button');historyButton.type='button';historyButton.className='subButton';historyButton.textContent='ИСТОРИЯ ОТЧЁТОВ';historyButton.style.cssText='display:block;width:100%;margin:10px 0 20px';var reportButton=document.getElementById('openReport');reportButton.insertAdjacentElement('afterend',historyButton);
+document.getElementById('closeReport').onclick=function(){close(screen)};
+var zoom=document.getElementById('measureZoom');document.getElementById('zoomMeasurements').onclick=function(){zoom.hidden=false;};document.getElementById('closeMeasureZoom').onclick=function(){zoom.hidden=true;};
+document.getElementById('prevStep').onclick=function(){document.activeElement.blur();showStep(idx-1)};
+function validStep(){var fields=Array.from(steps[idx].querySelectorAll('[required]'));for(var i=0;i<fields.length;i++){if(!fields[i].value.trim()){fields[i].focus();alert('Заполни поле или поставь прочерк —');return false;}}var scale=steps[idx].querySelector('.scaleChoices');if(scale&&!scale.querySelector('input:checked')&&!steps[idx].querySelector('[data-dash]:checked')){alert('Выбери оценку или «Нет данных»');return false;}if(idx===10&&document.getElementById('cycleChoice').value==='да'&&!form.elements.cycleDate.value){alert('Укажи дату начала месячных');return false;}return true;}
+document.getElementById('nextStep').onclick=function(){if(validStep()){document.activeElement.blur();showStep(idx+1)}};
+document.getElementById('cycleChoice').onchange=function(){document.getElementById('cycleDateWrap').hidden=this.value!=='да'};
+document.querySelectorAll('.scaleChoices').forEach(function(group){var name=group.dataset.name;for(var i=1;i<=5;i++){var label=document.createElement('label');label.innerHTML='<input type="radio" name="'+name+'" value="'+i+'"><span>'+i+'</span>';group.appendChild(label);}});
+document.querySelectorAll('[data-dash]').forEach(function(box){box.onchange=function(){if(this.checked)document.querySelectorAll('input[name="'+this.dataset.dash+'"]').forEach(function(r){r.checked=false});};});
+document.querySelectorAll('.scaleChoices input').forEach(function(r){r.onchange=function(){var b=document.querySelector('[data-dash="'+this.name+'"]');if(b)b.checked=false;};});
+// Numeric fields: decimal keyboard on iOS and a one-tap missing-data option.
+form.querySelectorAll('input[name="neck"],input[name="waist"],input[name="hips"]').forEach(function(el){el.setAttribute('inputmode','decimal');});
+form.querySelectorAll('input[name="kcal"],input[name="avg"],input[name="min"],input[name="neck"],input[name="waist"],input[name="hips"],input[name="steps"],input[name="work"]').forEach(function(el){var b=document.createElement('button');b.type='button';b.className='missingBtn';b.textContent='Нет данных —';b.onclick=function(){el.value='—';el.blur();};el.parentNode.appendChild(b);});
+function clean(v){return String(v||'—').trim().replace(/\\n/g,' ').replace(/\\r/g,' ');}
+function unit(v,u){v=clean(v);return v==='—'?v:v.replace('.',',')+u;}
+var REPORT_PERIOD_MS=3*24*60*60*1000;
+function count(){var all=getReports();return new Set(all.map(function(r){return r.week})).size;}
+function nowFocus(){return Date.now()+(testMode?testOffset:0);}
+function hasOpenPeriod(){var all=getReports();for(var i=all.length-1;i>=0;i--){if(all[i].counted){return nowFocus()-new Date(all[i].date).getTime()<REPORT_PERIOD_MS;}}return false;}
+function weekForCurrentReport(){var all=getReports();for(var i=all.length-1;i>=0;i--){if(all[i].counted){return nowFocus()-new Date(all[i].date).getTime()<REPORT_PERIOD_MS?all[i].week:count()+1;}}return 1;}
+function numberValue(value){var n=parseFloat(String(value||'').replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?n:null;}
+function displayValue(value,unit){var raw=String(value||'—').trim();if(!raw||raw==='—')return '—';return raw.replace('.',',')+(unit||'');}
+function reportDelta(current,previous,unit,precision){var a=numberValue(current),b=numberValue(previous);if(a===null||b===null)return '—';var delta=a-b;if(Math.abs(delta)<0.0001)delta=0;var sign=delta>0?'+':delta<0?'−':'';return sign+Math.abs(delta).toFixed(precision).replace('.',',')+(unit||'');}
+function metricSeries(reports,key){
+ return reports.reduce(function(points,r){var value=numberValue(r.data&&r.data[key]);if(value!==null)points.push({value:value,date:r.date,week:r.week});return points;},[]).slice(-16);
+}
+function drawTrend(id,series,color){
+ var svg=document.getElementById(id);svg.innerHTML='';if(!series.length)return;
+ var values=series.map(function(p){return p.value}),min=Math.min.apply(null,values),max=Math.max.apply(null,values),coords=series.map(function(p,i){var x=series.length===1?75:6+i*(138/(series.length-1));var y=max===min?24:42-((p.value-min)/(max-min))*34;return [x,y];});
+ if(coords.length>1){var area=document.createElementNS('http://www.w3.org/2000/svg','path');area.setAttribute('d','M '+coords[0][0]+' 45 L '+coords.map(function(p){return p[0]+' '+p[1]}).join(' L ')+' L '+coords[coords.length-1][0]+' 45 Z');area.setAttribute('fill',color);area.setAttribute('fill-opacity','.13');svg.appendChild(area);var line=document.createElementNS('http://www.w3.org/2000/svg','polyline');line.setAttribute('points',coords.map(function(p){return p.join(',')}).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke',color);line.setAttribute('stroke-width','2.5');line.setAttribute('stroke-linecap','round');line.setAttribute('stroke-linejoin','round');svg.appendChild(line);}
+ var last=document.createElementNS('http://www.w3.org/2000/svg','circle');last.setAttribute('cx',coords[coords.length-1][0]);last.setAttribute('cy',coords[coords.length-1][1]);last.setAttribute('r','3.5');last.setAttribute('fill',color);last.setAttribute('stroke','#fff');last.setAttribute('stroke-width','1.5');svg.appendChild(last);
+}
+function renderMetricTrend(reports,latestReport,key,valueId,deltaId,graphId,noteId,unit,precision,color,format){
+ var series=metricSeries(reports,key),latest=series[series.length-1],previous=series[series.length-2],value=document.getElementById(valueId),delta=document.getElementById(deltaId),note=document.getElementById(noteId),hasLatestValue=numberValue(latestReport&&latestReport.data&&latestReport.data[key])!==null;
+ value.textContent=latest?format(latest.value):'—';delta.textContent=latest&&previous?reportDelta(latest.value,previous.value,unit,precision)+' к предыдущему отчёту':'—';
+ drawTrend(graphId,series,color);
+ if(!hasLatestValue&&latest)note.textContent='Нет данных в последнем отчёте · показана последняя тенденция';
+ else note.textContent=series.length<2?(series.length?'Нужно ещё одно значение':'Нет данных'):'по сохранённым отчётам';
+}
+function renderDashboard(){
+ var all=getReports(),n=count(),latest=all[all.length-1];var mins=all.map(function(r){return numberValue(r.data&&r.data.min)}).filter(function(v){return v!==null&&v>0});document.getElementById('motTitle').textContent=mins.length?'Исторический минимум — '+Math.min.apply(null,mins).toFixed(1).replace('.',',')+' кг':'Твои достижения';document.getElementById('motText').textContent=mins.length?'По сохранённым отчётам.':'Здесь будут отображаться твои достижения.';if(!testMode&&profile&&Number(profile.age)>=18&&numberValue(profile.goal)>0&&latest&&numberValue(latest.data.avg)>0){var diff=numberValue(latest.data.avg)-numberValue(profile.goal);document.getElementById('motText').textContent+=' '+(diff>0?'До желаемого веса '+diff.toFixed(1).replace('.',',')+' кг.':'Желаемый вес достигнут.');}
+ document.getElementById('programCount').textContent=Math.min(n,16)+'/16';
+ document.getElementById('programCurrentWeek').textContent=n>=16?'16 недель завершено':Math.min(weekForCurrentReport(),16)+' неделя';
+ var dots=document.getElementById('programDots');dots.innerHTML='';for(var i=1;i<=16;i++){var dot=document.createElement('i');dot.className='dot'+(i<=n?' on':i===n+1?' cur':'');dots.appendChild(dot);}
+ renderMetricTrend(all,latest,'avg','trendAvgValue','trendAvgDelta','trendAvgGraph','trendAvgNote',' кг',1,'#b68cff',function(v){return v.toFixed(1).replace('.',',')+' кг';});
+ renderMetricTrend(all,latest,'waist','trendWaistValue','trendWaistDelta','trendWaistGraph','trendWaistNote',' см',1,'#f06bc5',function(v){return v.toFixed(1).replace('.',',')+' см';});
+ renderMetricTrend(all,latest,'steps','trendStepsValue','trendStepsDelta','trendStepsGraph','trendStepsNote',' шагов',0,'#55dcb8',function(v){return Math.round(v).toLocaleString('ru-RU');});
+ document.getElementById('dashboardReportTitle').textContent=latest?'Сохранён отчёт · неделя '+latest.week+'/16':'Пока нет сохранённых отчётов';
+ document.getElementById('dashboardReportDate').textContent=latest?'Последний отчёт · '+new Date(latest.date).toLocaleDateString('ru-RU'):'После сохранения здесь появится последняя точка.';
+}
+function updateCount(){var n=count();document.querySelector('.topReportCTA .mini').textContent='СЛЕДУЮЩИЙ ОТЧЁТ · НЕДЕЛЯ '+Math.min(weekForCurrentReport(),16)+' / 16';renderDashboard();}
+function formatReport(d,week){var lines=['НЕДЕЛЬНЫЙ ОТЧЁТ · '+week+'/16 НЕДЕЛЯ','','1. Средние ккал за неделю: '+clean(d.kcal),'2. Средний вес за неделю: '+unit(d.avg,' кг'),'3. Минимальный вес за неделю: '+unit(d.min,' кг'),'4. Замеры:','ОШ — '+unit(d.neck,' см'),'ОТ — '+unit(d.waist,' см'),'ОБ — '+unit(d.hips,' см'),'5. Среднее кол-во шагов: '+clean(d.steps),'6. Уровень голода: '+clean(d.hunger),'7. Самочувствие: '+clean(d.feel),'8. Точность ведения FatSecret: '+(d.fatsecret==='—'?'—':d.fatsecret+'/5'),'9. Лёгкость соблюдения плана: '+(d.ease==='—'?'—':d.ease+'/5'),'10. Кол-во тренировок: '+clean(d.work),'11. Месячные с прошлого отчёта: '+clean(d.cycle)+(d.cycle==='да'?' — '+clean(d.cycleDate):''),'','Комментарий: '+clean(d.comment)];return lines.join('\n');}
+var sessionReports=[],testReports=[],sessionInit=window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData||"",authenticated=false;var cloudEndpoint='DEMO_NO_NETWORK',tg=window.Telegram&&window.Telegram.WebApp,pendingReport=null,cloudBusy=false,testMode=false,testOffset=0,profile=null,profileReady=false,trainer=false;
+async function cloudCall(action,report){if(testMode)throw Error('TEST_ONLY');var role=window.__focusDemoRole,profiles=window.__focusDemoProfiles,surveys=window.__focusDemoSurveys,reports=window.__focusDemoReports,admin=role==='trainer';authenticated=true;if(action==='profile')return {ok:true,profile:profiles[role],trainer:admin};if(action==='saveProfile'){profiles[role]=report;return {ok:true,profile:report,trainer:admin};}if(action==='reports')return {ok:true,reports:reports[role].slice()};if(action==='questionnaire')return {ok:true,questionnaire:surveys[role]||null};if(action==='saveQuestionnaire'){if(!report.consent)throw Error('BAD_REQUEST');surveys[role]={updated:'DEMO',answers:{...report.answers}};return {ok:true,questionnaire:surveys[role]};}if(action==='saveReport'){var r={...report,week:Math.min(reports[role].length+1,16)};reports[role].push(r);return {ok:true,week:r.week};}if(!admin)throw Error('ACCESS_DENIED');if(action==='trainerList')return {ok:true,participants:['a','b'].map(function(id){return {id:id,name:profiles[id].first+' '+profiles[id].last,age:profiles[id].age,reportCount:reports[id].length,hasQuestionnaire:!!surveys[id]};})};if(action==='trainerParticipant'){var id=report.participantId;if(!['a','b'].includes(id))throw Error('BAD_REQUEST');return {ok:true,participant:{id:id,profile:profiles[id],questionnaire:surveys[id],reports:reports[id]}};}throw Error('BAD_REQUEST');}
+async function syncReport(r){if(cloudBusy||!r)return;if(testMode){document.getElementById('cloudTitle').textContent='Тестовый отчёт сохранён';document.getElementById('cloudStatus').textContent='Только тестовые данные';document.getElementById('cloudRetry').hidden=true;return;}cloudBusy=true;var status=document.getElementById('cloudStatus'),retry=document.getElementById('cloudRetry');retry.hidden=true;status.textContent='Сохраняем отчёт…';try{var answer=await cloudCall('saveReport',r);r.synced=true;if(answer.week)r.week=answer.week;r.text=formatReport(r.data,r.week);var all=getReports();all=all.map(function(x){return x.reportId===r.reportId?r:x});setReports(all);document.getElementById('reportText').textContent=r.text;document.getElementById('cloudTitle').textContent='Отчёт успешно сохранён';status.textContent='';updateCount();}catch(e){status.textContent='Не удалось подтвердить сохранение. Повтори до закрытия приложения.';retry.hidden=false;}finally{cloudBusy=false;}}
+async function loadCloudHistory(){try{var answer=await cloudCall('reports');var byId=new Map();answer.reports.forEach(function(r){r.synced=true;r.sent=false;r.text=formatReport(r.data,r.week);byId.set(r.reportId,r)});setReports(Array.from(byId.values()));updateCount();if(!historyScreen.hidden)renderHistory();}catch(e){console.warn('FOCUS history unavailable',e.message);}}
+form.onsubmit=function(e){e.preventDefault();if(!validStep())return;var f=new FormData(form),d={};f.forEach(function(v,k){d[k]=v});['fatsecret','ease'].forEach(function(k){if(!d[k])d[k]='—'});var week=weekForCurrentReport();if(week>16){alert('16 отчётов уже сохранено.');return;}
+var text=formatReport(d,week);document.getElementById('reportText').textContent=text;
+var report={reportId:crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'_'+Math.random().toString(36).slice(2),week:week,date:new Date(nowFocus()).toISOString(),data:d,text:text,synced:false};
+try{var reports=getReports();reports.push(report);setReports(reports);}catch(err){alert('Не удалось сохранить отчёт на устройстве: '+err.message);return;}
+pendingReport=report;document.getElementById('cloudTitle').textContent='Отчёт подготовлен к сохранению';updateCount();form.hidden=true;result.hidden=false;screen.scrollTop=0;syncReport(report);};
+document.getElementById('cloudRetry').onclick=function(){syncReport(pendingReport)};
+document.getElementById('copyReport').onclick=function(){var txt=document.getElementById('reportText').textContent,btn=this;function success(){btn.textContent='СКОПИРОВАНО ✓'}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(success).catch(function(){fallback()});}else fallback();function fallback(){var t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();if(ok)success();else window.prompt('Скопируй отчёт:',txt);}};
+var historyScreen=document.getElementById('historyScreen'),historyDetail=document.getElementById('historyDetail'),historyList=document.getElementById('historyList'),chosenHistory=-1;
+function getReports(){
+ var reports=testMode?testReports:(authenticated?sessionReports:[]);
+ if(!Array.isArray(reports))return [];
+ reports=reports.map(function(r,i){var copy=Object.assign({},r);copy._originalOrder=i;return copy;}).sort(function(a,b){return new Date(a.date).getTime()-new Date(b.date).getTime()||a._originalOrder-b._originalOrder;});
+ var counted=0,lastCountedAt=null;
+ reports.forEach(function(r){var timestamp=new Date(r.date).getTime();if(!Number.isFinite(timestamp))timestamp=lastCountedAt===null?Date.now():lastCountedAt+REPORT_PERIOD_MS;r.counted=lastCountedAt===null||timestamp-lastCountedAt>=REPORT_PERIOD_MS;if(r.counted){counted++;lastCountedAt=timestamp;}if(!r.synced)r.week=counted;if(r.text)r.text=r.text.replace(/^НЕДЕЛЬНЫЙ ОТЧЁТ · \d+\/16 НЕДЕЛЯ/, 'НЕДЕЛЬНЫЙ ОТЧЁТ · '+r.week+'/16 НЕДЕЛЯ');delete r._originalOrder;});
+ return reports;
+}
+function setReports(items){if(testMode)testReports=items;else if(authenticated)sessionReports=items;}
+function copyText(txt,btn){function success(){btn.textContent='СКОПИРОВАНО ✓'}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(success).catch(fallback)}else fallback();function fallback(){var t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();if(ok)success();else window.prompt('Скопируй отчёт:',txt)}}
+function sendText(){alert('Это демо: сообщения не отправляются.');}
+document.getElementById('sendReport').onclick=function(){if(testMode){alert('Тестовые отчёты не отправляются');return;}sendText(document.getElementById('reportText').textContent)};
+function renderHistory(){historyList.innerHTML='';historyList.hidden=false;historyDetail.hidden=true;var all=getReports();if(!all.length){var p=document.createElement('p');p.className='hint';p.textContent='Пока нет сохранённых отчётов.';historyList.appendChild(p);}all.slice().reverse().forEach(function(r,i){var actual=all.length-1-i;var b=document.createElement('button');b.type='button';b.className='historyItem';b.textContent='НЕДЕЛЯ '+r.week+' / 16';var sub=document.createElement('small');sub.textContent=new Date(r.date).toLocaleDateString('ru-RU')+' · '+(r.synced?'Сохранён':'Не подтверждён');b.appendChild(sub);b.onclick=function(){chosenHistory=actual;showHistoryDetail()};historyList.appendChild(b);});}
+function showHistoryDetail(){var r=getReports()[chosenHistory];if(!r)return;historyList.hidden=true;historyDetail.hidden=false;document.getElementById('historyTitle').textContent='Неделя '+r.week;document.getElementById('historyText').textContent=r.text;document.getElementById('historySent').checked=!!r.sent;document.getElementById('historyCopy').textContent='СКОПИРОВАТЬ ОТЧЁТ';historyScreen.scrollTop=0;}
+historyButton.onclick=function(){if(!testMode&&(!authenticated||!profileReady||!profile||Number(profile.age)<18)){alert('История доступна после подтверждения взрослого профиля.');return;}renderHistory();open(historyScreen)};
+document.getElementById('closeHistory').onclick=function(){close(historyScreen)};
+document.getElementById('historyBack').onclick=renderHistory;
+document.getElementById('historyCopy').onclick=function(){copyText(document.getElementById('historyText').textContent,this)};
+document.getElementById('historySend').onclick=function(){sendText(document.getElementById('historyText').textContent)};
+document.getElementById('historySent').onchange=function(){var all=getReports();if(all[chosenHistory]){all[chosenHistory].sent=this.checked;setReports(all)}};
+document.getElementById('newReport').onclick=function(){form.hidden=false;result.hidden=true;form.reset();showStep(0);};
+document.getElementById('reportHome').onclick=function(){close(screen);};
+document.getElementById('commentDash').onclick=function(){var comment=form.elements.comment;comment.value='—';comment.blur();};
+showStep(0);updateCount();if(tg&&sessionInit){tg.ready();initProfile().then(function(){if(profileReady&&Number(profile.age)>=18)return loadCloudHistory();});}else{document.getElementById('openReport').disabled=true;}document.addEventListener('visibilitychange',function(){if(tg&&tg.initData!==sessionInit)location.reload();});
+
+async function initProfile(){
+ var panel=document.createElement('section');panel.className='card profileCard';panel.innerHTML='<h2 class="profileKicker">ПРОФИЛЬ · BIO-SCAN</h2><p class="profileStatus" id="profileStatus" role="status" aria-live="polite">Загрузка профиля…</p><button type="button" class="subButton" id="editProfile" hidden>РЕДАКТИРОВАТЬ ПРОФИЛЬ</button><form class="profileForm" id="profileForm" hidden></form><div id="testPanel" hidden></div>';
+ document.querySelector('.topReportCTA').insertAdjacentElement('beforebegin',panel);
+ var pf=panel.querySelector('#profileForm'),ps=panel.querySelector('#profileStatus'),edit=panel.querySelector('#editProfile'),tp=panel.querySelector('#testPanel');
+ var fields=[
+ ['first','Имя','text','person','off','wide'],
+ ['last','Фамилия','text','person','off','wide'],
+ ['sex','Пол для расчётов','select','person','','wide'],
+ ['age','Возраст','number','metrics','',''],
+ ['height','Рост, см','number','metrics','',''],
+ ['start','Стартовый вес, кг','number','metrics','','start'],
+ ['goal','Желаемый вес, кг','number','metrics','','goal','Необязательно'],
+ ['neck','Шея','number','measures','',''],
+ ['waist','Талия','number','measures','',''],
+ ['hips','Бёдра','number','measures','','']
+ ];
+ var groups={};
+ [['person','Основные данные'],['metrics','Параметры'],['measures','Замеры, см · необязательно']].forEach(function(g){
+  var group=document.createElement('div');group.className='profileGroup profileGroup--'+g[0];
+  var title=document.createElement('p');title.className='profileGroupTitle';title.textContent=g[1];group.appendChild(title);
+  if(g[0]==='person'){var hint=document.createElement('p');hint.className='profileGroupHint';hint.textContent='Укажи свои настоящие имя и фамилию.';group.appendChild(hint);}
+  groups[g[0]]=group;pf.appendChild(group);
+ });
+ fields.forEach(function(f,i){
+  var l=document.createElement('label');l.className='profileField'+(f[5]?' profileField--'+f[5]:'');
+  var name=document.createElement('span');name.className='profileFieldName';name.textContent=f[1];
+  if(f[6]){var note=document.createElement('span');note.className='profileFieldNote';note.textContent=f[6];name.appendChild(note);}
+  l.appendChild(name);
+  var el=document.createElement(f[2]==='select'?'select':'input');el.name=f[0];
+  if(f[2]==='select'){
+   [['','Выбери'],['female','Женский'],['male','Мужской']].forEach(function(o){var opt=document.createElement('option');opt.value=o[0];opt.textContent=o[1];el.appendChild(opt)});
+  }else{
+   el.type=f[2];
+   if(f[4])el.autocomplete=f[4];
+   if(f[2]==='number'){
+    el.min=f[0]==='age'?16:1;el.max=f[0]==='age'?120:500;el.step=f[0]==='age'?1:0.1;
+    el.inputMode=f[0]==='age'?'numeric':'decimal';
+    el.placeholder='—';
+   }
+  }
+  el.required=i<6;l.appendChild(el);groups[f[3]].appendChild(l);
+ });
+ var save=document.createElement('button');save.type='submit';save.className='subButton profileSave';save.textContent='СОХРАНИТЬ ПРОФИЛЬ';pf.appendChild(save);
+ function updateAgeFields(){var minor=Number(pf.elements.age.value)>=16&&Number(pf.elements.age.value)<18;['start','goal','neck','waist','hips'].forEach(function(k){var e=pf.elements[k];e.disabled=minor;e.closest('label').hidden=minor;if(minor)e.value='';});pf.elements.start.required=!minor;}pf.elements.age.oninput=updateAgeFields;function fill(){fields.forEach(function(f){var v=profile?profile[f[0]]:'';pf.elements[f[0]].value=v==='—'?'':v||'';});pf.hidden=false;updateAgeFields();}
+ edit.onclick=function(){ps.dataset.state='';ps.textContent='Редактировать профиль';edit.hidden=true;fill();};
+ pf.onsubmit=async function(e){e.preventDefault();save.disabled=true;save.textContent='СОХРАНЯЕМ…';ps.dataset.state='';try{var d=Object.fromEntries(new FormData(pf));var a=await cloudCall('saveProfile',d);profile=a.profile;profileReady=true;if(Number(profile.age)<18){sessionReports=[];}pf.hidden=true;edit.hidden=false;ps.textContent='Профиль сохранён';updateCount();setupSurvey(panel);}catch(e){ps.dataset.state='error';ps.textContent='Не удалось сохранить профиль. Попробуй снова.';}finally{save.disabled=false;save.textContent='СОХРАНИТЬ ПРОФИЛЬ';}};
+ try{var a=await cloudCall('profile');profile=a.profile;trainer=a.trainer===true;profileReady=!!profile;ps.textContent=profile?'Профиль сохранён':'Давайте познакомимся';edit.hidden=!profile;if(!profile)fill();else setupSurvey(panel);if(trainer){setupTest(tp);setupTrainer(panel);}}catch(e){ps.dataset.state='error';ps.textContent='Профиль пока недоступен. Обнови приложение после подключения новой версии сервера.';profileReady=false;}
+ updateCount();
+}
+function setupTest(panel){
+ panel.hidden=false;panel.innerHTML='<h2>TEST MODE</h2><p class="hint" id="testStatus">Тестовый режим выключен</p><button class="subButton" type="button" id="toggleTest">ВКЛЮЧИТЬ TEST</button><div id="testActions" hidden><button class="subButton" type="button" id="advanceTest">+72 ЧАСА</button><button class="subButton" type="button" id="seedTest">СОЗДАТЬ 16 ТЕСТОВЫХ ОТЧЁТОВ</button><button class="subButton" type="button" id="resetTest">СБРОСИТЬ ТЕСТОВЫЕ ДАННЫЕ</button></div>';
+ function refresh(){panel.querySelector('#testStatus').textContent=testMode?'TEST · '+count()+'/16 · время +'+Math.round(testOffset/3600000)+' ч':'Тестовый режим выключен';updateCount();}
+ panel.querySelector('#toggleTest').onclick=function(){if(cloudBusy)return;testMode=!testMode;testOffset=0;pendingReport=null;document.querySelectorAll('#surveyPanel,#trainerPanel,#editProfile,#profileForm').forEach(function(el){if(testMode){el.dataset.beforeTestHidden=String(el.hidden);el.hidden=true;}else if(el.dataset.beforeTestHidden!==undefined){el.hidden=el.dataset.beforeTestHidden==='true';delete el.dataset.beforeTestHidden;}});panel.querySelector('#testActions').hidden=!testMode;this.textContent=testMode?'ВЫЙТИ ИЗ TEST':'ВКЛЮЧИТЬ TEST';refresh();};
+ panel.querySelector('#advanceTest').onclick=function(){testOffset+=REPORT_PERIOD_MS;refresh();};
+ panel.querySelector('#resetTest').onclick=function(){if(!confirm('Удалить только тестовые отчёты?'))return;setReports([]);testOffset=0;refresh();};
+ panel.querySelector('#seedTest').onclick=function(){if(!confirm('Заменить только тестовые отчёты?'))return;var all=[];for(var i=0;i<16;i++){var d={kcal:1700+i*5,avg:(80-i*.35).toFixed(1),min:(79.6-i*.35).toFixed(1),neck:35,waist:(90-i*.5).toFixed(1),hips:(105-i*.4).toFixed(1),steps:6500+i*200,hunger:'Умеренный',feel:'Хорошее',fatsecret:5,ease:4,work:3,cycle:'—',cycleDate:'—',comment:'TEST'};all.push({reportId:'test_'+i,date:new Date(Date.now()-(15-i)*REPORT_PERIOD_MS).toISOString(),week:i+1,data:d,text:formatReport(d,i+1),synced:false});}setReports(all);testOffset=0;refresh();};
+}
+
+ // Old unscoped local photos are deliberately never read or deleted.
+ var photoScreen=document.getElementById('photoScreen');
+ document.getElementById('photoUpload').disabled=true;
+ document.getElementById('clearPhotos').disabled=true;
+ document.querySelector('#photoCard > div.muted').textContent='Фото временно отключены до подключения защищённого хранилища.';
+ ['openPhotos','selectPhotoDates'].forEach(function(k){document.getElementById(k).disabled=true;});
+ var SURVEY=[
+ ["phone","Телефон для связи (Telegram)"],["email","Электронная почта"],["location","Страна и город"],
+ ["goals","Что ты ждёшь от ФОКУСА?"],["history","Расскажи о себе: питание, активность, предыдущий опыт"],
+ ["weightGoal","Желаемое изменение веса за поток"],["diets","Предыдущий опыт диет"],["barriers","Что может мешать"],["yearMin","Минимальный вес за последний год"],
+ ["childhood","Телосложение в детстве",["ПОЛНЫМ РЕБЕНКОМ","С НОРМАЛЬНЫМ % ЖИРА","ДАЖЕ  ХУДОЩАВЫМ"]],
+ ["dailyActivity","Повседневная активность",["минимальный (работа и спать )","средний (прогулки 2 раза в неделю)","максимальный ( хожу очень много каждый день, больше 10 тыс шагов в день)"]],
+ ["training","Тренировочная активность",["не тренируюсь","в среднем 2 тренировки в неделю","стабильно от 3 тренировок и более в неделю"]],
+ ["gym","Тренируешься ли с прогрессией нагрузки?",["ДА","НЕТ","НЕТ, НО ПЛАНИРУЮ В БЛИЖАЙШЕЕ ВРЕМЯ","НЕТ И НЕ ПЛАНИРУЮ"]],
+ ["sleep","Сколько часов спишь и как спится?"],["digestion","Регулярность стула",["ДА","НЕТ"]],["health","Диагностированные состояния здоровья (необязательно)"],["medication","Принимаемые препараты (необязательно)"],
+ ["nutrition","Тип питания",["всеядный","веган ( не  ем мясо, рыбу, молочку  и вообще все  что животного происхождения)","вегетарианец ( не ем мясо и рыбу)"]],
+ ["concerns","Опасения и прошлый опыт"],["source","Откуда узнали о проекте"]
+ ];
+ function makeEl(tag,text,cls){var el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
+ function makeButton(text,action){var el=makeEl('button',text,'subButton');el.type='button';el.onclick=action;return el;}
+ function setupSurvey(panel){
+  var old=panel.querySelector('#surveyPanel');if(old)old.remove();
+  if(!authenticated||!profile)return;
+  var box=makeEl('section',undefined,'focusExtra');box.id='surveyPanel';panel.appendChild(box);
+  box.appendChild(makeEl('h3','СТАРТОВАЯ АНКЕТА'));
+  var status=makeEl('p','Загрузка…');box.appendChild(status);
+  if(Number(profile.age)<18){status.textContent='Расширенная анкета и отчёты для несовершеннолетних пока недоступны. Обратись к тренеру для отдельного возрастного сценария.';return;}
+  var surveyForm=makeEl('form');surveyForm.hidden=true;var fields={};var groups={0:'Контакты',3:'Цели и история',10:'Активность',13:'Здоровье и образ жизни'};
+  SURVEY.forEach(function(f,i){
+    if(groups[i])surveyForm.appendChild(makeEl('div',groups[i],'sectionHead'));
+    var label=makeEl('label',f[1]),field=f[2]?makeEl('select'):makeEl(i<3?'input':'textarea');
+    field.name=f[0];field.autocomplete='off';if(f[2]){var blank=makeEl('option','— Не выбрано —');blank.value='';field.appendChild(blank);f[2].forEach(function(v){var opt=makeEl('option',v);opt.value=v;field.appendChild(opt);});}else field.maxLength=700;
+    label.appendChild(field);surveyForm.appendChild(label);fields[f[0]]=field;
+  });
+  var consentLabel=makeEl('label',undefined,'consent'),consent=makeEl('input');consent.type='checkbox';consent.required=true;consentLabel.appendChild(consent);consentLabel.appendChild(makeEl('span','Я согласен(-на) на хранение моих ответов в закрытой базе FOCUS и доступ моего тренера. Ответы о здоровье и препаратах можно не заполнять.'));surveyForm.appendChild(consentLabel);
+  var save=makeEl('button','СОХРАНИТЬ АНКЕТУ','subButton');save.type='submit';surveyForm.appendChild(save);var openBtn=makeButton('ЗАПОЛНИТЬ АНКЕТУ',function(){surveyForm.hidden=!surveyForm.hidden;});openBtn.hidden=true;box.appendChild(openBtn);box.appendChild(surveyForm);
+  function apply(a){var q=a.questionnaire;Object.keys(fields).forEach(function(k){fields[k].value=q&&q.answers[k]||'';});status.textContent=q?'Стартовая анкета сохранена':'Заполни один раз. Профиль уже привязан к твоему аккаунту.';openBtn.textContent=q?'ПОСМОТРЕТЬ / РЕДАКТИРОВАТЬ':'ЗАПОЛНИТЬ АНКЕТУ';openBtn.hidden=false;}
+  cloudCall('questionnaire').then(apply).catch(function(){status.textContent='Анкета пока недоступна. Попробуй позже.';});
+  surveyForm.onsubmit=async function(e){e.preventDefault();save.disabled=true;var answers={};Object.keys(fields).forEach(function(k){answers[k]=fields[k].value;});try{apply(await cloudCall('saveQuestionnaire',{consent:consent.checked,answers:answers}));surveyForm.hidden=true;consent.checked=false;}catch(e){status.textContent='Не удалось сохранить анкету. Повтори попытку.';}finally{save.disabled=false;}};
+ }
+ function setupTrainer(panel){
+   if(!authenticated||!trainer)return;
+   var box=makeEl('section',undefined,'focusExtra');box.id='trainerPanel';panel.appendChild(box);box.appendChild(makeEl('h3','КАБИНЕТ ТРЕНЕРА'));
+   var note=makeEl('p','Выбери участника, чтобы увидеть его анкету и отчёты.'),select=makeEl('select'),detail=makeEl('div');
+   box.appendChild(note);select.hidden=true;box.appendChild(makeButton('СПИСОК УЧАСТНИКОВ',async function(){detail.textContent='';select.hidden=true;try{var a=await cloudCall('trainerList');select.replaceChildren();var blank=makeEl('option','Выбрать участника');blank.value='';select.appendChild(blank);a.participants.forEach(function(x){var opt=makeEl('option',x.name+' · '+x.reportCount+' отч.');opt.value=x.id;select.appendChild(opt);});select.hidden=false;note.textContent='Участников: '+a.participants.length;}catch(e){note.textContent='Доступ недоступен или список не загружен.';}}));
+   box.appendChild(select);box.appendChild(detail);
+   var serial=0;select.onchange=async function(){var id=select.value,seq=++serial;detail.replaceChildren();if(!id)return;note.textContent='Загрузка…';try{var a=await cloudCall('trainerParticipant',{participantId:id});if(seq!==serial)return;var x=a.participant;note.textContent='Карточка участника';detail.appendChild(makeEl('h3',x.profile.first+' '+x.profile.last));detail.appendChild(makeEl('p','Возраст: '+x.profile.age+' · Рост: '+x.profile.height));
+    if(x.questionnaire){detail.appendChild(makeEl('h3','Стартовая анкета'));SURVEY.forEach(function(f){detail.appendChild(makeEl('div',f[1],'qLabel'));detail.appendChild(makeEl('div',x.questionnaire.answers[f[0]]||'—','questionAnswer'));});}else detail.appendChild(makeEl('p','Стартовая анкета ещё не заполнена.'));
+    detail.appendChild(makeEl('h3','Недельные отчёты'));var wrap=makeEl('div',undefined,'tableScroll'),table=makeEl('table'),head=makeEl('tr');['Неделя','Вес','Талия','Шаги'].forEach(function(v){head.appendChild(makeEl('th',v));});table.appendChild(head);x.reports.forEach(function(r){var tr=makeEl('tr');[r.week,r.data.avg,r.data.waist,r.data.steps].forEach(function(v){tr.appendChild(makeEl('td',String(v==null?'—':v)));});table.appendChild(tr);var d=makeEl('details');d.appendChild(makeEl('summary','Отчёт · неделя '+r.week));d.appendChild(makeEl('p',formatReport(r.data,r.week),'questionAnswer'));detail.appendChild(d);});wrap.appendChild(table);detail.appendChild(wrap);
+   }catch(e){if(seq===serial){note.textContent='Карточка недоступна.';detail.replaceChildren();}}};
+ }
+
+})();
+</script><script>document.querySelectorAll(".demoRole").forEach(function(a){if(a.getAttribute("href")==="?role="+window.__focusDemoRole)a.setAttribute("aria-current","page");});</script></body></html>
