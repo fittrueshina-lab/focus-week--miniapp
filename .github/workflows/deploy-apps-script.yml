@@ -1,0 +1,27 @@
+name: Deploy FOCUS Apps Script
+on:
+  push:
+    branches: [main]
+    paths:
+      - backend/Code.gs
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: focus-apps-script-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Check backend syntax
+        run: node --check < backend/Code.gs
+      - name: Test deployment logic
+        run: python3 -m unittest discover -s backend -p 'test_deploy.py'
+      - name: Publish existing Apps Script deployment
+        env:
+          FOCUS_APPS_SCRIPT_OAUTH: ${{ secrets.FOCUS_APPS_SCRIPT_OAUTH }}
+        run: python3 backend/deploy.py
