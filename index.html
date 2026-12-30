@@ -511,10 +511,10 @@ async function initProfile(){
   el.required=i<6;l.appendChild(el);groups[f[3]].appendChild(l);
  });
  var save=document.createElement('button');save.type='submit';save.className='subButton profileSave';save.textContent='СОХРАНИТЬ ПРОФИЛЬ';pf.appendChild(save);
- function fill(){fields.forEach(function(f){var v=profile?profile[f[0]]:'';pf.elements[f[0]].value=v==='—'?'':v||'';});pf.hidden=false;}
+ function updateAgeFields(){var minor=Number(pf.elements.age.value)>=16&&Number(pf.elements.age.value)<18;['start','goal','neck','waist','hips'].forEach(function(k){var e=pf.elements[k];e.disabled=minor;e.closest('label').hidden=minor;if(minor)e.value='';});pf.elements.start.required=!minor;}pf.elements.age.oninput=updateAgeFields;function fill(){fields.forEach(function(f){var v=profile?profile[f[0]]:'';pf.elements[f[0]].value=v==='—'?'':v||'';});pf.hidden=false;updateAgeFields();}
  edit.onclick=function(){ps.dataset.state='';ps.textContent='Редактировать профиль';edit.hidden=true;fill();};
- pf.onsubmit=async function(e){e.preventDefault();save.disabled=true;save.textContent='СОХРАНЯЕМ…';ps.dataset.state='';try{var d=Object.fromEntries(new FormData(pf));var a=await cloudCall('saveProfile',d);profile=a.profile;profileReady=true;if(Number(profile.age)<18){sessionReports=[];}pf.hidden=true;edit.hidden=false;ps.textContent='Профиль сохранён';updateCount();}catch(e){ps.dataset.state='error';ps.textContent='Не удалось сохранить профиль. Попробуй снова.';}finally{save.disabled=false;save.textContent='СОХРАНИТЬ ПРОФИЛЬ';}};
- try{var a=await cloudCall('profile');profile=a.profile;trainer=a.trainer===true;profileReady=!!profile;ps.textContent=profile?'Профиль сохранён':'Давайте познакомимся';edit.hidden=!profile;if(!profile)fill();if(trainer)setupTest(tp);}catch(e){ps.dataset.state='error';ps.textContent='Профиль пока недоступен. Обнови приложение после подключения новой версии сервера.';profileReady=false;}
+ pf.onsubmit=async function(e){e.preventDefault();save.disabled=true;save.textContent='СОХРАНЯЕМ…';ps.dataset.state='';try{var d=Object.fromEntries(new FormData(pf));var a=await cloudCall('saveProfile',d);profile=a.profile;profileReady=true;if(Number(profile.age)<18){sessionReports=[];}pf.hidden=true;edit.hidden=false;ps.textContent='Профиль сохранён';updateCount();setupSurvey(panel);}catch(e){ps.dataset.state='error';ps.textContent='Не удалось сохранить профиль. Попробуй снова.';}finally{save.disabled=false;save.textContent='СОХРАНИТЬ ПРОФИЛЬ';}};
+ try{var a=await cloudCall('profile');profile=a.profile;trainer=a.trainer===true;profileReady=!!profile;ps.textContent=profile?'Профиль сохранён':'Давайте познакомимся';edit.hidden=!profile;if(!profile)fill();else setupSurvey(panel);if(trainer){setupTest(tp);setupTrainer(panel);}}catch(e){ps.dataset.state='error';ps.textContent='Профиль пока недоступен. Обнови приложение после подключения новой версии сервера.';profileReady=false;}
  updateCount();
 }
 function setupTest(panel){
@@ -532,5 +532,51 @@ function setupTest(panel){
  document.getElementById('clearPhotos').disabled=true;
  document.querySelector('#photoCard > div.muted').textContent='Фото временно отключены до подключения защищённого хранилища.';
  ['openPhotos','selectPhotoDates'].forEach(function(k){document.getElementById(k).disabled=true;});
+ var SURVEY=[
+ ["phone","Телефон для связи (Telegram)"],["email","Электронная почта"],["location","Страна и город"],
+ ["goals","Что ты ждёшь от ФОКУСА?"],["history","Расскажи о себе: питание, активность, предыдущий опыт"],
+ ["weightGoal","Желаемое изменение веса за поток"],["diets","Предыдущий опыт диет"],["barriers","Что может мешать"],["yearMin","Минимальный вес за последний год"],
+ ["childhood","Телосложение в детстве",["ПОЛНЫМ РЕБЕНКОМ","С НОРМАЛЬНЫМ % ЖИРА","ДАЖЕ  ХУДОЩАВЫМ"]],
+ ["dailyActivity","Повседневная активность",["минимальный (работа и спать )","средний (прогулки 2 раза в неделю)","максимальный ( хожу очень много каждый день, больше 10 тыс шагов в день)"]],
+ ["training","Тренировочная активность",["не тренируюсь","в среднем 2 тренировки в неделю","стабильно от 3 тренировок и более в неделю"]],
+ ["gym","Тренируешься ли с прогрессией нагрузки?",["ДА","НЕТ","НЕТ, НО ПЛАНИРУЮ В БЛИЖАЙШЕЕ ВРЕМЯ","НЕТ И НЕ ПЛАНИРУЮ"]],
+ ["sleep","Сколько часов спишь и как спится?"],["digestion","Регулярность стула",["ДА","НЕТ"]],["health","Диагностированные состояния здоровья (необязательно)"],["medication","Принимаемые препараты (необязательно)"],
+ ["nutrition","Тип питания",["всеядный","веган ( не  ем мясо, рыбу, молочку  и вообще все  что животного происхождения)","вегетарианец ( не ем мясо и рыбу)"]],
+ ["concerns","Опасения и прошлый опыт"],["source","Откуда узнали о проекте"]
+ ];
+ function makeEl(tag,text,cls){var el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
+ function makeButton(text,action){var el=makeEl('button',text,'subButton');el.type='button';el.onclick=action;return el;}
+ function setupSurvey(panel){
+  var old=panel.querySelector('#surveyPanel');if(old)old.remove();
+  if(!authenticated||!profile)return;
+  var box=makeEl('section',undefined,'focusExtra');box.id='surveyPanel';panel.appendChild(box);
+  box.appendChild(makeEl('h3','СТАРТОВАЯ АНКЕТА'));
+  var status=makeEl('p','Загрузка…');box.appendChild(status);
+  if(Number(profile.age)<18){status.textContent='Расширенная анкета и отчёты для несовершеннолетних пока недоступны. Обратись к тренеру для отдельного возрастного сценария.';return;}
+  var surveyForm=makeEl('form');surveyForm.hidden=true;var fields={};var groups={0:'Контакты',3:'Цели и история',10:'Активность',13:'Здоровье и образ жизни'};
+  SURVEY.forEach(function(f,i){
+    if(groups[i])surveyForm.appendChild(makeEl('div',groups[i],'sectionHead'));
+    var label=makeEl('label',f[1]),field=f[2]?makeEl('select'):makeEl(i<3?'input':'textarea');
+    field.name=f[0];field.autocomplete='off';if(f[2]){var blank=makeEl('option','— Не выбрано —');blank.value='';field.appendChild(blank);f[2].forEach(function(v){var opt=makeEl('option',v);opt.value=v;field.appendChild(opt);});}else field.maxLength=700;
+    label.appendChild(field);surveyForm.appendChild(label);fields[f[0]]=field;
+  });
+  var consentLabel=makeEl('label',undefined,'consent'),consent=makeEl('input');consent.type='checkbox';consent.required=true;consentLabel.appendChild(consent);consentLabel.appendChild(makeEl('span','Я согласен(-на) на хранение моих ответов в закрытой базе FOCUS и доступ моего тренера. Ответы о здоровье и препаратах можно не заполнять.'));surveyForm.appendChild(consentLabel);
+  var save=makeEl('button','СОХРАНИТЬ АНКЕТУ','subButton');save.type='submit';surveyForm.appendChild(save);var openBtn=makeButton('ЗАПОЛНИТЬ АНКЕТУ',function(){surveyForm.hidden=!surveyForm.hidden;});openBtn.hidden=true;box.appendChild(openBtn);box.appendChild(surveyForm);
+  function apply(a){var q=a.questionnaire;Object.keys(fields).forEach(function(k){fields[k].value=q&&q.answers[k]||'';});status.textContent=q?'Стартовая анкета сохранена':'Заполни один раз. Профиль уже привязан к твоему аккаунту.';openBtn.textContent=q?'ПОСМОТРЕТЬ / РЕДАКТИРОВАТЬ':'ЗАПОЛНИТЬ АНКЕТУ';openBtn.hidden=false;}
+  cloudCall('questionnaire').then(apply).catch(function(){status.textContent='Анкета пока недоступна. Попробуй позже.';});
+  surveyForm.onsubmit=async function(e){e.preventDefault();save.disabled=true;var answers={};Object.keys(fields).forEach(function(k){answers[k]=fields[k].value;});try{apply(await cloudCall('saveQuestionnaire',{consent:consent.checked,answers:answers}));surveyForm.hidden=true;consent.checked=false;}catch(e){status.textContent='Не удалось сохранить анкету. Повтори попытку.';}finally{save.disabled=false;}};
+ }
+ function setupTrainer(panel){
+   if(!authenticated||!trainer)return;
+   var box=makeEl('section',undefined,'focusExtra');box.id='trainerPanel';panel.appendChild(box);box.appendChild(makeEl('h3','КАБИНЕТ ТРЕНЕРА'));
+   var note=makeEl('p','Выбери участника, чтобы увидеть его анкету и отчёты.'),select=makeEl('select'),detail=makeEl('div');
+   box.appendChild(note);select.hidden=true;box.appendChild(makeButton('СПИСОК УЧАСТНИКОВ',async function(){detail.textContent='';select.hidden=true;try{var a=await cloudCall('trainerList');select.replaceChildren();var blank=makeEl('option','Выбрать участника');blank.value='';select.appendChild(blank);a.participants.forEach(function(x){var opt=makeEl('option',x.name+' · '+x.reportCount+' отч.');opt.value=x.id;select.appendChild(opt);});select.hidden=false;note.textContent='Участников: '+a.participants.length;}catch(e){note.textContent='Доступ недоступен или список не загружен.';}}));
+   box.appendChild(select);box.appendChild(detail);
+   var serial=0;select.onchange=async function(){var id=select.value,seq=++serial;detail.replaceChildren();if(!id)return;note.textContent='Загрузка…';try{var a=await cloudCall('trainerParticipant',{participantId:id});if(seq!==serial)return;var x=a.participant;note.textContent='Карточка участника';detail.appendChild(makeEl('h3',x.profile.first+' '+x.profile.last));detail.appendChild(makeEl('p','Возраст: '+x.profile.age+' · Рост: '+x.profile.height));
+    if(x.questionnaire){detail.appendChild(makeEl('h3','Стартовая анкета'));SURVEY.forEach(function(f){detail.appendChild(makeEl('div',f[1],'qLabel'));detail.appendChild(makeEl('div',x.questionnaire.answers[f[0]]||'—','questionAnswer'));});}else detail.appendChild(makeEl('p','Стартовая анкета ещё не заполнена.'));
+    detail.appendChild(makeEl('h3','Недельные отчёты'));var wrap=makeEl('div',undefined,'tableScroll'),table=makeEl('table'),head=makeEl('tr');['Неделя','Вес','Талия','Шаги'].forEach(function(v){head.appendChild(makeEl('th',v));});table.appendChild(head);x.reports.forEach(function(r){var tr=makeEl('tr');[r.week,r.data.avg,r.data.waist,r.data.steps].forEach(function(v){tr.appendChild(makeEl('td',String(v==null?'—':v)));});table.appendChild(tr);var d=makeEl('details');d.appendChild(makeEl('summary','Отчёт · неделя '+r.week));d.appendChild(makeEl('p',formatReport(r.data,r.week),'questionAnswer'));detail.appendChild(d);});wrap.appendChild(table);detail.appendChild(wrap);
+   }catch(e){if(seq===serial){note.textContent='Карточка недоступна.';detail.replaceChildren();}}};
+ }
+
 })();
 </script></body></html>
